@@ -18,6 +18,8 @@ import com.ifast.flight_management.Models.Request.UpdateFlightRequest;
 import com.ifast.flight_management.Service.Flight.FlightService;
 import com.ifast.flight_management.Util.Enum.FlightStatusEnum;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/v1/flights")
 public class FlightController {
@@ -38,13 +40,13 @@ public class FlightController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<?> createFlight(@RequestBody CreateFlightRequest request) {
+    public ResponseEntity<?> createFlight(@Valid @RequestBody CreateFlightRequest request) {
         flightService.createFlight(request);
         return ResponseEntity.ok(GeneralResponse.success("Flight created successfully"));
     }
 
     @PatchMapping("/update/{id}")
-    public ResponseEntity<?> updateFlightInformation(@PathVariable Long id, @RequestBody UpdateFlightRequest request) {
+    public ResponseEntity<?> updateFlightInformation(@PathVariable Long id,@Valid @RequestBody UpdateFlightRequest request) {
         flightService.updateFlight(id, request);
         return ResponseEntity.ok(GeneralResponse.success("Flight updated successfully"));
     }
