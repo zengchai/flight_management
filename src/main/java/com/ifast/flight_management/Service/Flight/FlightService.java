@@ -3,9 +3,10 @@ package com.ifast.flight_management.Service.Flight;
 
 import org.springframework.data.domain.Page;
 
+import com.ifast.flight_management.DTO.flight.CreateFlightRequest;
+import com.ifast.flight_management.DTO.flight.UpdateFlightRequest;
 import com.ifast.flight_management.Models.Flight.Flight;
-import com.ifast.flight_management.Models.Request.CreateFlightRequest;
-import com.ifast.flight_management.Models.Request.UpdateFlightRequest;
+import com.ifast.flight_management.Models.Flight.FlightDO;
 import com.ifast.flight_management.Util.Enum.FlightStatusEnum;
 
 public interface FlightService {

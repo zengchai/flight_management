@@ -9,7 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.ifast.flight_management.Models.General.GeneralResponse;
+import com.ifast.flight_management.DTO.General.GeneralResponse;
 
 import jakarta.validation.ConstraintViolationException;
 

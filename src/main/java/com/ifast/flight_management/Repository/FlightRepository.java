@@ -9,19 +9,19 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.ifast.flight_management.Models.Flight.Flight;
+import com.ifast.flight_management.Models.Flight.FlightDO;
 import com.ifast.flight_management.Util.Enum.FlightStatusEnum;
 
 @Repository
-public interface FlightRepository extends JpaRepository<Flight, Long> {
+public interface FlightRepository extends JpaRepository<FlightDO, Long> {
 
-        Optional<Flight> findByFlightNumber(String flightNumber);
+        Optional<FlightDO> findByFlightNumber(String flightNumber);
 
         @Query("SELECT f FROM Flight f WHERE " +
                         "(:flightNumber IS NULL OR LOWER(f.flightNumber) LIKE LOWER(CONCAT('%', :flightNumber, '%'))) AND " +
                         "(:airline IS NULL OR LOWER(f.airline) LIKE LOWER(CONCAT('%', :airline, '%'))) AND " +
                         "(:status IS NULL OR f.status = :status)")
-        Page<Flight> findByFilters(
+        Page<FlightDO> findByFilters(
                         @Param("flightNumber") String flightNumber,
                         @Param("airline") String airline,
                         @Param("status") FlightStatusEnum status,

@@ -1,4 +1,4 @@
-package com.ifast.flight_management.Models.Request;
+package com.ifast.flight_management.DTO.flight;
 
 import java.time.LocalDateTime;
 
@@ -13,7 +13,7 @@ public class UpdateFlightRequest {
     private String gate;
     private FlightStatusEnum status;
 
-    @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$", message = "Invalid date time format. Use YYYY-MM-DDTHH:mm:ss")
+    @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$", message = "Invalid date time format. Use YYYY-MM-DDTHH:mm")
     private String departureTime;
 
 }

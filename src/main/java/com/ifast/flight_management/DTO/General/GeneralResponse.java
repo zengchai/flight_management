@@ -1,4 +1,4 @@
-package com.ifast.flight_management.Models.General;
+package com.ifast.flight_management.DTO.General;
 
 import java.time.LocalDateTime;
 

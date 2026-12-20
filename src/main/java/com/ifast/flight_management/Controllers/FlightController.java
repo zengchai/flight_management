@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ifast.flight_management.Models.General.GeneralResponse;
-import com.ifast.flight_management.Models.Request.CreateFlightRequest;
-import com.ifast.flight_management.Models.Request.UpdateFlightRequest;
+import com.ifast.flight_management.DTO.General.GeneralResponse;
+import com.ifast.flight_management.DTO.flight.CreateFlightRequest;
+import com.ifast.flight_management.DTO.flight.UpdateFlightRequest;
 import com.ifast.flight_management.Service.Flight.FlightService;
 import com.ifast.flight_management.Util.Enum.FlightStatusEnum;
 

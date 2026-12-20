@@ -8,15 +8,18 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.PageRequest;
 
+import com.ifast.flight_management.DTO.flight.CreateFlightRequest;
+import com.ifast.flight_management.DTO.flight.UpdateFlightRequest;
 import com.ifast.flight_management.Models.Flight.Flight;
-import com.ifast.flight_management.Models.Request.CreateFlightRequest;
-import com.ifast.flight_management.Models.Request.UpdateFlightRequest;
+import com.ifast.flight_management.Models.Flight.FlightDO;
 import com.ifast.flight_management.Repository.FlightRepository;
 import com.ifast.flight_management.Util.Enum.FlightStatusEnum;
 import com.ifast.flight_management.Util.Exception.DuplicateResourceException;
 import com.ifast.flight_management.Util.Exception.NotFoundResourceException;
 import com.ifast.flight_management.Util.General.DateTimeUtil;
 import com.ifast.flight_management.Util.General.FlightNumberUtil;
+
+import jakarta.transaction.Transactional;
 
 public class FlightServiceImpl implements FlightService {
 
@@ -27,13 +30,30 @@ public class FlightServiceImpl implements FlightService {
     public Page<Flight> getAllFlights(int page, int size) {
         Pageable pageable = PageRequest.of(page, size,
                 Sort.by(Sort.Direction.DESC, "departureTime"));
-        return flightRepository.findAll(pageable);
+        return flightRepository.findAll(pageable).map(this::flightDOToFlight);
+    }
+
+    private FlightDO getFlightDOById(Long id) {
+        return flightRepository.findById(id)
+                .orElseThrow(() -> new NotFoundResourceException("Flight with id " + id + " not found"));
     }
 
     @Override
     public Flight getFlightById(Long id) {
-        return flightRepository.findById(id)
-                .orElseThrow(() -> new NotFoundResourceException("Flight with id " + id + " not found"));
+        return flightDOToFlight(flightRepository.findById(id)
+                .orElseThrow(() -> new NotFoundResourceException("Flight with id " + id + " not found")));
+    }
+
+    private Flight flightDOToFlight(FlightDO flightDO) {
+        return Flight.builder()
+                .id(flightDO.getId())
+                .flightNumber(flightDO.getFlightNumber())
+                .airline(flightDO.getAirline())
+                .destination(flightDO.getDestination())
+                .gate(flightDO.getGate())
+                .status(flightDO.getStatus())
+                .departureTime(flightDO.getDepartureTime())
+                .build();
     }
 
     @Override
@@ -50,7 +70,7 @@ public class FlightServiceImpl implements FlightService {
             throw new DuplicateResourceException("Flight with number " + flightNumber + " already exists");
         }
 
-        flightRepository.save(Flight.builder()
+        flightRepository.save(FlightDO.builder()
                 .flightNumber(flightNumber)
                 .airline(request.getAirline())
                 .destination(request.getDestination())
@@ -61,9 +81,10 @@ public class FlightServiceImpl implements FlightService {
     }
 
     @Override
+    @Transactional
     public void updateFlight(Long id, UpdateFlightRequest request) {
 
-        Flight existingFlight = getFlightById(id);
+        FlightDO existingFlight = getFlightDOById(id);
 
         if (existingFlight.getStatus() == FlightStatusEnum.CANCELLED) {
             throw new IllegalStateException("Cannot update a flight that has been cancelled");
@@ -89,7 +110,7 @@ public class FlightServiceImpl implements FlightService {
 
     @Override
     public void deleteFlightById(Long id) {
-        Flight existingFlight = getFlightById(id);
+        FlightDO existingFlight = getFlightDOById(id);
         if (existingFlight.getDepartureTime().isBefore(LocalDateTime.now())
                 && existingFlight.getStatus() != FlightStatusEnum.CANCELLED) {
             throw new IllegalStateException("Cannot delete a flight that has already departed");
@@ -103,7 +124,10 @@ public class FlightServiceImpl implements FlightService {
             int size) {
         Pageable pageRequest = PageRequest.of(page, size,
                 Sort.by(Sort.Direction.DESC, "departureTime"));
-        return flightRepository.findByFilters(flightNumber, airline, status, pageRequest);
+
+        return flightRepository.findByFilters(flightNumber, airline, status, pageRequest)
+                .map(this::flightDOToFlight);
+                
     }
 
 }

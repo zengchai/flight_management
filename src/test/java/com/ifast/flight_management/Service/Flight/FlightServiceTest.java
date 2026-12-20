@@ -20,8 +20,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.ifast.flight_management.Models.Flight.Flight;
-import com.ifast.flight_management.Models.Request.CreateFlightRequest;
+import com.ifast.flight_management.DTO.flight.CreateFlightRequest;
+import com.ifast.flight_management.Models.Flight.FlightDO;
 import com.ifast.flight_management.Repository.FlightRepository;
 import com.ifast.flight_management.Util.Enum.FlightStatusEnum;
 import com.ifast.flight_management.Util.Exception.DuplicateResourceException;
@@ -48,7 +48,7 @@ public class FlightServiceTest {
                 String expectedFlightNumber = "AINE5200";
                 LocalDateTime expectedDepartureTime = LocalDateTime.of(2025, 12, 31, 10, 0);
 
-                Flight expectedFlight = Flight.builder()
+                FlightDO expectedFlight = FlightDO.builder()
                                 .flightNumber(expectedFlightNumber)
                                 .airline(request.getAirline())
                                 .destination(request.getDestination())
@@ -59,12 +59,12 @@ public class FlightServiceTest {
 
                 // Mock dependencies
                 when(flightRepository.findByFlightNumber(expectedFlightNumber)).thenReturn(Optional.empty());
-                when(flightRepository.save(any(Flight.class))).thenReturn(expectedFlight);
+                when(flightRepository.save(any(FlightDO.class))).thenReturn(expectedFlight);
 
                 assertDoesNotThrow(() -> flightService.createFlight(request));
 
                 verify(flightRepository, times(1)).findByFlightNumber(expectedFlightNumber);
-                verify(flightRepository, times(1)).save(any(Flight.class));
+                verify(flightRepository, times(1)).save(any(FlightDO.class));
 
                 verify(flightRepository).save(argThat(flight -> flight.getFlightNumber().equals(expectedFlightNumber) &&
                                 flight.getAirline().equals("Air India") &&
@@ -85,7 +85,7 @@ public class FlightServiceTest {
                                 .build();
 
                 String expectedFlightNumber = "AINE5200";
-                Flight existingFlight = Flight.builder()
+                FlightDO existingFlight = FlightDO.builder()
                                 .flightNumber(expectedFlightNumber)
                                 .airline("Air India")
                                 .destination("New York")
@@ -106,7 +106,7 @@ public class FlightServiceTest {
                                 exception.getMessage());
 
                 verify(flightRepository, times(1)).findByFlightNumber(expectedFlightNumber);
-                verify(flightRepository, never()).save(any(Flight.class));
+                verify(flightRepository, never()).save(any(FlightDO.class));
         }
 
         @Test
@@ -115,7 +115,7 @@ public class FlightServiceTest {
                 Long flightId = 1L;
                 LocalDateTime futureDepartureTime = LocalDateTime.now().plusHours(2);
 
-                Flight futureFlight = Flight.builder()
+                FlightDO futureFlight = FlightDO.builder()
                                 .id(flightId)
                                 .flightNumber("AINE5200")
                                 .airline("Air India")

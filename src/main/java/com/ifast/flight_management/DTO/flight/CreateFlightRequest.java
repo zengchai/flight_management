@@ -1,4 +1,4 @@
-package com.ifast.flight_management.Models.Request;
+package com.ifast.flight_management.DTO.flight;
 
 import jakarta.validation.constraints.*;
 import lombok.Builder;
@@ -21,7 +21,7 @@ public class CreateFlightRequest {
     private String gate;
 
     @NotBlank(message = "Departure time is mandatory")
-    @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$", message = "Invalid date time format. Use YYYY-MM-DDTHH:mm:ss")
+    @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$", message = "Invalid date time format. Use YYYY-MM-DDTHH:mm")
     private String departureTime;
 
 }
